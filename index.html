@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HOI-UP: Adapting Human-Object Interaction Motion to Unseen Object Properties</title>
+<title>HOI-UP</title>
+<link rel="icon" href="static/images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="static/images/favicon.png">
+<link rel="apple-touch-icon" href="static/images/favicon.png">
 <meta name="claude:search" content="Academic project page for the HOI-UP research paper (ICLR 2027) on adapting human-object interaction motion to new object properties. Visitors read a TL;DR and abstract, explore the method figure with clickable stage details and equations, watch result videos by property, see a five-perspective radar chart, and view full results tables, an ablation study, a user study and BibTeX. Styled like a typical academic project page with a white background and blue accents.">
 <meta name="description" content="HOI-UP adapts body motion in existing contact-rich HOI references to unseen object properties (mass, center of mass, friction, scale) without property-labeled motion data. ICLR 2027.">
 <meta property="og:title" content="HOI-UP (ICLR 2027)">
@@ -21,14 +24,14 @@
 <style>
 :root{color-scheme:light;--blue:#2f6fd6;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0}
 .publication-title u{text-decoration-thickness:3px;text-underline-offset:5px}
-.publication-title .tname{display:block;font-size:1.2em;line-height:1.05;color:#2f6fd6;margin-bottom:.25em}
+.publication-title .tname{display:block;font-size:1.5em;line-height:1.05;color:#2f6fd6;margin-bottom:.25em}
 @media screen and (min-width:1024px){.publication-title{width:min(1300px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);font-size:clamp(1.4rem,calc((100vw - 48px) / 25.8),3rem)!important}.publication-title .tl{display:block;white-space:nowrap}}
-.venue{font-weight:700;color:var(--blue);font-size:1.6rem;margin:1.6rem 0 1.4rem}
-.hero .publication-authors{margin-bottom:0 !important}
+.venue{font-weight:800;color:var(--blue);font-size:2rem;margin:1.6rem 0 1.4rem}
+.hero .publication-authors{margin-bottom:0 !important;font-size:1.6rem !important}
 .logos{margin:1.1rem 0;line-height:0}
-.logos img{height:37px;margin:0 12px;vertical-align:middle}
+.logos img{height:48px;margin:0 14px;vertical-align:middle}
 .eql{line-height:1.4}
-.eql{color:var(--muted);font-size:.9rem}
+.eql{color:var(--muted);font-size:1.1rem}
 .publication-links .button{margin:4px}
 section.section{padding:2.5rem 1.5rem}
 .lead{font-size:1.1rem;color:#333;margin-bottom:1rem}
@@ -52,6 +55,14 @@ figcaption{color:var(--muted);font-size:.92rem;margin-top:.4rem;text-align:cente
 .vid{display:block;width:100%;border-radius:10px;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .yt{position:relative;aspect-ratio:16/9}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px}
 .radar{max-width:760px;margin:1.6rem auto 0}.radar img{width:100%;display:block}
+.rwrap{display:flex;align-items:center;justify-content:center;gap:1rem 1.5rem;flex-wrap:wrap}
+.rsvg{flex:1 1 560px;max-width:760px;width:100%;height:auto}
+.rleg{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start}
+.ri{display:flex;align-items:center;gap:.55rem;border:none;background:none;font:inherit;font-size:.95rem;color:#111;cursor:pointer;padding:.15rem .35rem;border-radius:6px;text-align:left}
+.ri:hover{background:#f1f5f9}.ri.ours{font-weight:700}.ri .sw{width:22px;height:4px;border-radius:2px;flex:none}
+.ri.off{opacity:.35;text-decoration:line-through}
+.rs{transition:opacity .2s}.rs.off{opacity:0}
+.rhint{font-size:.8rem;color:var(--muted);margin:.3rem 0 0 .35rem}
 .ph{aspect-ratio:16/9;background:#f1f3f6;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:10px}
 /* method */
 .hot-wrap{position:relative}
@@ -100,6 +111,7 @@ table.res tr.ours{background:#eef4fd}
 ul.just{list-style:disc;margin-left:1.3rem}
 .button.soon{opacity:.5}
 ul.just li{margin:.55rem 0;line-height:1.6}
+ul.just.ctr{display:table;margin-left:auto;margin-right:auto;padding-left:1.3rem;text-align:left}
 .stat{font-size:2.2rem;font-weight:700;color:var(--blue)}.stat-l{color:var(--muted)}
 .task{border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;height:100%}
 .task h5{font-weight:700;margin-bottom:.3rem}
@@ -110,6 +122,24 @@ ul.just li{margin:.55rem 0;line-height:1.6}
 .bibcopy{position:absolute;right:0;top:50%;transform:translateY(-50%);background:var(--blue);color:#fff;border:none;font-weight:600;font-size:.88rem;padding:.4em .95em;height:auto}
 .bibcopy:hover,.bibcopy:focus{background:#1d4ed8;color:#fff}
 pre.bib{background:#f6f6f8;border-radius:6px;font-size:.85rem;white-space:pre-wrap}
+/* ---- 1.2x scale (text, images, page width) ---- */
+html{font-size:20px}
+body{font-size:20px}
+.title.is-3{font-size:36px!important}
+.venue{font-size:36px}
+.hero .publication-authors{font-size:28px!important}
+.eql{font-size:20px}
+figcaption{font-size:18px}
+@media screen and (min-width:1024px){.container.is-max-desktop{max-width:1280px}}
+/* title keeps its pre-scale size (px, not rem) */
+.publication-title{font-size:48px!important}
+@media screen and (max-width:768px){.publication-title{font-size:40px!important}}
+@media screen and (max-width:480px){.publication-title{font-size:32px!important}}
+@media screen and (min-width:1024px){.publication-title{font-size:clamp(22.4px,calc((100vw - 48px) / 25.8),48px)!important}}
+.radar{max-width:1200px}
+.hookvid{flex-basis:576px;max-width:576px}.hooktxt{flex-basis:360px;min-width:360px}
+.logos img{height:70px;margin:0 20px}
+.logos img[alt^="KAIST Computer"]{height:84px}
 </style>
 </head>
 <body>
@@ -278,9 +308,9 @@ pre.bib{background:#f6f6f8;border-radius:6px;font-size:.85rem;white-space:pre-wr
 <!-- ===== Quantitative ===== -->
 <section class="section hero is-light"><div class="container is-max-desktop" style="width:100%">
   <h2 class="title is-3 has-text-centered">Quantitative Results</h2>
-  <div class="radar"><img class="zoomable" src="static/images/radar.png" alt="Five-perspective radar chart of Table 1"><p class="note has-text-centered">One or more representative metrics of Table 1 per perspective (listed under each axis). Each metric is min–max normalized across methods (outer ring = best), and the metrics of a perspective are averaged.</p></div>
+  <div class="radar"><div class="rwrap"><svg viewBox="0 0 760 440" class="rsvg" role="img" aria-label="Five-perspective radar chart of Table 1"><polygon points="380.0,100.0 522.7,203.6 468.2,371.4 291.8,371.4 237.3,203.6" fill="none" stroke="#d4d4d4" stroke-width="1"/><polygon points="380.0,160.0 465.6,222.2 432.9,322.8 327.1,322.8 294.4,222.2" fill="none" stroke="#d4d4d4" stroke-width="1"/><polygon points="380.0,220.0 408.5,240.7 397.6,274.3 362.4,274.3 351.5,240.7" fill="none" stroke="#d4d4d4" stroke-width="1"/><line x1="380" y1="250" x2="380.0" y2="100.0" stroke="#d4d4d4" stroke-width="1"/><text x="380.0" y="42.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">Executability</text><text x="380.0" y="66.5" text-anchor="middle" font-size="20" fill="#8c8c8c">Success · Compl. · HOI err</text><line x1="380" y1="250" x2="522.7" y2="203.6" stroke="#d4d4d4" stroke-width="1"/><text x="541.2" y="189.6" text-anchor="start" font-size="20" font-weight="700" fill="#111">Naturalness</text><text x="541.2" y="212.6" text-anchor="start" font-size="20" fill="#8c8c8c">Foot · C-F1</text><line x1="380" y1="250" x2="468.2" y2="371.4" stroke="#d4d4d4" stroke-width="1"/><text x="479.6" y="405.1" text-anchor="start" font-size="20" font-weight="700" fill="#111">Biomech. demand</text><text x="479.6" y="428.1" text-anchor="start" font-size="20" fill="#8c8c8c"><tspan text-decoration="overline">τ</tspan><tspan baseline-shift="sub" font-size="13">sim</tspan></text><line x1="380" y1="250" x2="291.8" y2="371.4" stroke="#d4d4d4" stroke-width="1"/><text x="280.4" y="405.1" text-anchor="end" font-size="20" font-weight="700" fill="#111">Preservation</text><text x="280.4" y="428.1" text-anchor="end" font-size="20" fill="#8c8c8c">Minimality</text><line x1="380" y1="250" x2="237.3" y2="203.6" stroke="#d4d4d4" stroke-width="1"/><text x="218.8" y="189.6" text-anchor="end" font-size="20" font-weight="700" fill="#111">Property response</text><text x="218.8" y="212.6" text-anchor="end" font-size="20" fill="#8c8c8c">Eff dir · Eff mag</text><g class="rs" data-i="0"><polygon points="380.0,113.4 483.9,216.2 459.4,359.3 357.1,281.5 351.5,240.7" fill="#c0c0c0" fill-opacity="0.06" stroke="#c0c0c0" stroke-width="1.8" stroke-linejoin="round"/><circle cx="380.0" cy="113.4" r="2.5" fill="#c0c0c0"/><circle cx="483.9" cy="216.2" r="2.5" fill="#c0c0c0"/><circle cx="459.4" cy="359.3" r="2.5" fill="#c0c0c0"/><circle cx="357.1" cy="281.5" r="2.5" fill="#c0c0c0"/><circle cx="351.5" cy="240.7" r="2.5" fill="#c0c0c0"/></g><g class="rs" data-i="1"><polygon points="380.0,117.4 494.3,212.9 468.2,371.4 362.4,274.3 315.5,229.0" fill="#f6cc8a" fill-opacity="0.06" stroke="#f6cc8a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="380.0" cy="117.4" r="2.5" fill="#f6cc8a"/><circle cx="494.3" cy="212.9" r="2.5" fill="#f6cc8a"/><circle cx="468.2" cy="371.4" r="2.5" fill="#f6cc8a"/><circle cx="362.4" cy="274.3" r="2.5" fill="#f6cc8a"/><circle cx="315.5" cy="229.0" r="2.5" fill="#f6cc8a"/></g><g class="rs" data-i="2"><polygon points="380.0,128.7 464.0,222.7 438.0,329.9 357.6,280.8 331.7,234.3" fill="#c0a8de" fill-opacity="0.06" stroke="#c0a8de" stroke-width="1.8" stroke-linejoin="round"/><circle cx="380.0" cy="128.7" r="2.5" fill="#c0a8de"/><circle cx="464.0" cy="222.7" r="2.5" fill="#c0a8de"/><circle cx="438.0" cy="329.9" r="2.5" fill="#c0a8de"/><circle cx="357.6" cy="280.8" r="2.5" fill="#c0a8de"/><circle cx="331.7" cy="234.3" r="2.5" fill="#c0a8de"/></g><g class="rs" data-i="3"><polygon points="380.0,207.3 440.7,230.3 397.6,274.3 342.4,301.8 261.6,211.5" fill="#de9696" fill-opacity="0.06" stroke="#de9696" stroke-width="1.8" stroke-linejoin="round"/><circle cx="380.0" cy="207.3" r="2.5" fill="#de9696"/><circle cx="440.7" cy="230.3" r="2.5" fill="#de9696"/><circle cx="397.6" cy="274.3" r="2.5" fill="#de9696"/><circle cx="342.4" cy="301.8" r="2.5" fill="#de9696"/><circle cx="261.6" cy="211.5" r="2.5" fill="#de9696"/></g><g class="rs" data-i="4"><polygon points="380.0,211.2 427.4,234.6 402.5,281.0 291.8,371.4 248.1,207.2" fill="#9cc6a8" fill-opacity="0.06" stroke="#9cc6a8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="380.0" cy="211.2" r="2.5" fill="#9cc6a8"/><circle cx="427.4" cy="234.6" r="2.5" fill="#9cc6a8"/><circle cx="402.5" cy="281.0" r="2.5" fill="#9cc6a8"/><circle cx="291.8" cy="371.4" r="2.5" fill="#9cc6a8"/><circle cx="248.1" cy="207.2" r="2.5" fill="#9cc6a8"/></g><g class="rs" data-i="5"><polygon points="380.0,110.5 506.3,209.0 459.7,359.7 310.3,346.0 303.6,225.2" fill="#ae9c8a" fill-opacity="0.06" stroke="#ae9c8a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="380.0" cy="110.5" r="2.5" fill="#ae9c8a"/><circle cx="506.3" cy="209.0" r="2.5" fill="#ae9c8a"/><circle cx="459.7" cy="359.7" r="2.5" fill="#ae9c8a"/><circle cx="310.3" cy="346.0" r="2.5" fill="#ae9c8a"/><circle cx="303.6" cy="225.2" r="2.5" fill="#ae9c8a"/></g><g class="rs" data-i="6"><polygon points="380.0,100.0 522.7,203.6 461.7,362.5 323.4,327.9 237.3,203.6" fill="#73bffb" fill-opacity="0.16" stroke="#73bffb" stroke-width="3.4" stroke-linejoin="round"/><circle cx="380.0" cy="100.0" r="3.5" fill="#73bffb"/><circle cx="522.7" cy="203.6" r="3.5" fill="#73bffb"/><circle cx="461.7" cy="362.5" r="3.5" fill="#73bffb"/><circle cx="323.4" cy="327.9" r="3.5" fill="#73bffb"/><circle cx="237.3" cy="203.6" r="3.5" fill="#73bffb"/></g></svg><div class="rleg"><button type="button" class="ri" data-i="0" aria-pressed="true"><span class="sw" style="background:#c0c0c0"></span>InterMimic</button><button type="button" class="ri" data-i="1" aria-pressed="true"><span class="sw" style="background:#f6cc8a"></span>InterMimic + ZMP</button><button type="button" class="ri" data-i="2" aria-pressed="true"><span class="sw" style="background:#c0a8de"></span>InterMimic + HOI-code</button><button type="button" class="ri" data-i="3" aria-pressed="true"><span class="sw" style="background:#de9696"></span>CoMo-HOI</button><button type="button" class="ri" data-i="4" aria-pressed="true"><span class="sw" style="background:#9cc6a8"></span>HOI-UP<sub>HOICodeOnly</sub></button><button type="button" class="ri" data-i="5" aria-pressed="true"><span class="sw" style="background:#ae9c8a"></span>HOI-UP<sub>NoHOICode</sub></button><button type="button" class="ri ours" data-i="6" aria-pressed="true"><span class="sw" style="background:#73bffb"></span>HOI-UP (ours)</button><p class="rhint">Click a method to show or hide it.</p></div></div><p class="note has-text-centered">One or more representative metrics of Table 1 per perspective (listed under each axis). Each metric is min–max normalized across methods (outer ring = best), and the metrics of a perspective are averaged.</p></div>
   <p class="keynums has-text-centered">HOI-UP: <b>Success 82.75%</b> · <b>Contact F1 0.916</b> · <b>Eff<sub>dir</sub> 56.47%</b> · <b>Eff<sub>mag</sub> 21.82%</b> (all best among compared methods)</p>
-  <ul class="just" style="margin-top:1.2rem">
+  <ul class="just ctr" style="margin-top:1.2rem">
     <li><b>Executability</b> – Highest success (82.75%) and completion, with the lowest HOI and foot-floor errors.</li>
     <li><b>Balance reward in RL</b> – Without kinematic adaptation, a ZMP reward executes well but barely responds.</li>
     <li><b>HOI-code reward in RL</b> – Without kinematic adaptation, it lowers success (73.83%) and adds little response.</li>
@@ -297,7 +327,7 @@ pre.bib{background:#f6f6f8;border-radius:6px;font-size:.85rem;white-space:pre-wr
 <!-- ===== Ablation ===== -->
 <section class="section"><div class="container is-max-desktop">
   <h2 class="title is-3 has-text-centered">Ablation Study</h2>
-  <ul class="just" style="margin-top:1.2rem">
+  <ul class="just ctr" style="margin-top:1.2rem">
     <li><b>Continuous optimization</b> – Unlike discrete editing (CoMo-HOI), it cuts jitter and keeps contacts.</li>
     <li><b>HOI-code vocabulary</b> – L + I beats L only and PoseScript, with the clearest response and lower jitter.</li>
     <li><b>HOI-code objective</b> – Dropping it from kinematic optimization keeps motion smooth but weakens response.</li>
@@ -388,5 +418,6 @@ pre.bib{background:#f6f6f8;border-radius:6px;font-size:.85rem;white-space:pre-wr
   window.copyBib=function(b){navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{b.lastChild.textContent='\u00a0Copied';}).catch(()=>{});};
 }
 </script>
+<script>document.querySelectorAll('.ri').forEach(function(b){b.addEventListener('click',function(){var off=b.classList.toggle('off');var g=document.querySelector('.rs[data-i="'+b.dataset.i+'"]');if(g)g.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));});});</script>
 </body>
 </html>
