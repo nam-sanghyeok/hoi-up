@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOI-UP: Adapting Human-Object Interaction Motion to Unseen Object Properties</title>
+<meta name="claude:search" content="Academic project page for the HOI-UP research paper (ICLR 2027) on adapting human-object interaction motion to new object properties. Visitors read a TL;DR and abstract, explore the method figure with clickable stage details and equations, watch result videos by property, see a five-perspective radar chart, and view full results tables, an ablation study, a user study and BibTeX. Styled like a typical academic project page with a white background and blue accents.">
+<meta name="description" content="HOI-UP adapts body motion in existing contact-rich HOI references to unseen object properties (mass, center of mass, friction, scale) without property-labeled motion data. ICLR 2027.">
+<meta property="og:title" content="HOI-UP (ICLR 2027)">
+<meta property="og:description" content="Adapting Human-Object Interaction Motion to Unseen Object Properties without Property-Labeled Motion Data">
+<meta property="og:url" content="https://yurangja99.github.io/hoi-up/">
+<meta property="og:image" content="https://yurangja99.github.io/hoi-up/static/images/fig1.png">
+<meta name="twitter:image" content="https://yurangja99.github.io/hoi-up/static/images/fig1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/bulma.min.css">
+<link rel="stylesheet" href="static/css/index.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light;--blue:#2f6fd6;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0}
+.publication-title u{text-decoration-thickness:3px;text-underline-offset:5px}
+.venue{font-weight:700;color:var(--blue);font-size:1.6rem;margin:1.6rem 0 1.4rem}
+.hero .publication-authors{margin-bottom:0 !important}
+.logos{margin:1.1rem 0;line-height:0}
+.logos img{height:37px;margin:0 12px;vertical-align:middle}
+.eql{line-height:1.4}
+.eql{color:var(--muted);font-size:.9rem}
+.publication-links .button{margin:4px}
+section.section{padding:2.5rem 1.5rem}
+.lead{font-size:1.1rem;color:#333;margin-bottom:1rem}
+figure.fig img{width:100%;border-radius:6px}
+figcaption{color:var(--muted);font-size:.92rem;margin-top:.4rem;text-align:center}
+.content.has-text-justified{color:#111 !important}
+.tldr{background:#eaf4fc;border-radius:12px;padding:1.3rem 1.6rem;color:#111;font-size:1.12rem;line-height:1.65}
+.hookrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.2rem 1.6rem;margin-top:1rem}
+.hookvid{flex:0 1 480px;max-width:480px;width:100%}
+.hooktxt{flex:1 1 300px;min-width:300px}
+.tldr b.k{display:inline-block;margin-right:.5rem;font-weight:800;letter-spacing:.02em;color:var(--blue)}
+/* video placeholder */
+.vthumb{position:relative;display:block;border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.vthumb img{display:block;width:100%;transition:transform .35s}
+.vthumb:hover img{transform:scale(1.02)}
+.vthumb::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.06);transition:background .2s}
+.vthumb:hover::after{background:rgba(0,0,0,.18)}
+.play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(255,255,255,.93);z-index:2;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.play::before{content:"";position:absolute;left:29px;top:22px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #1e293b}
+.talk{display:block;width:100%;border-radius:10px;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.vid{display:block;width:100%;border-radius:10px;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.yt{position:relative;aspect-ratio:16/9}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px}
+.radar{max-width:760px;margin:1.6rem auto 0}.radar img{width:100%;display:block}
+.ph{aspect-ratio:16/9;background:#f1f3f6;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:10px}
+/* method */
+.hot-wrap{position:relative}
+.hot-wrap img{width:100%;display:block}
+.hot{position:absolute;border:2px solid transparent;border-radius:10px;cursor:pointer;transition:all .2s}
+.hot:hover,.hot.on{border-color:#64748b;background:rgba(100,116,139,.06)}
+.steps .box{height:100%;cursor:pointer;border:1px solid #cbd5e1;box-shadow:none;transition:border .2s,background .2s}
+.steps .box:hover,.steps .box.on{border-color:#475569;background:#f8fafc}
+.steps .num{color:var(--blue);font-weight:700}
+.pop{display:none;margin-top:1rem;border:1px solid var(--line);background:#fafbfc;padding:1.2rem 1.5rem;border-radius:10px}
+.pop.show{display:block}
+.pop h4{font-weight:700;font-size:1.15rem;margin-bottom:.5rem}
+.pop p{margin:.5rem 0}
+.pop ul{list-style:disc;margin-left:1.3rem}
+.pop .katex-display{margin:.7rem 0;overflow-x:auto;overflow-y:hidden}
+.pop table.mini{font-size:.9rem;margin:.6rem 0}
+.pop table.mini td,.pop table.mini th{padding:3px 10px;border-bottom:1px solid var(--line)}
+.pop table.mini td:first-child,.pop table.mini td:nth-child(2),.pop table.mini th{white-space:nowrap}
+.zoomable{cursor:zoom-in}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox img{max-width:95vw;max-height:92vh;background:#fff;border-radius:6px}
+/* tabs */
+.ptabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.ptabs button{border:1px solid #9ca3af;background:#fff;color:#111;border-radius:20px;padding:6px 16px;font:inherit;cursor:pointer}
+.ptabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ppane{display:none}.ppane.on{display:block}
+.car .slide{display:none}.car .slide.on{display:block}
+.cnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.cnav .arr{border:1px solid #9ca3af;background:#fff;color:#111;border-radius:50%;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer}
+.cnav .arr:hover{background:#f3f4f6}
+.dots{display:flex;gap:6px}.dot{width:9px;height:9px;border-radius:50%;border:0;background:#cbd5e1;padding:0;cursor:pointer}.dot.on{background:var(--blue)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto}
+table.res{border-collapse:collapse;width:100%;font-size:.8rem;font-variant-numeric:tabular-nums}
+table.res th,table.res td{padding:5px 6px;text-align:center;white-space:nowrap}
+table.res thead tr.top th{border-top:2px solid #000;font-weight:600;color:var(--muted);font-size:.74rem;border-bottom:1px solid #ddd}
+table.res thead tr.bot th{border-bottom:1px solid #000;font-weight:600;font-size:.76rem;white-space:normal;line-height:1.25;vertical-align:middle}
+table.res th .u{font-weight:400;color:var(--muted);font-size:.7rem;white-space:nowrap}
+table.res thead tr.top th{white-space:normal}
+table.res tbody tr:last-child td{border-bottom:2px solid #000}
+table.res td.m{text-align:left}
+table.res tr.grp td{text-align:left;font-style:italic;color:var(--muted);padding-top:9px}
+table.res tr.ours{background:#eef4fd}
+.note{font-size:.85rem;color:var(--muted)}
+ul.just{list-style:disc;margin-left:1.3rem}
+.button.soon{opacity:.5}
+ul.just li{margin:.55rem 0;line-height:1.6}
+.stat{font-size:2.2rem;font-weight:700;color:var(--blue)}.stat-l{color:var(--muted)}
+.task{border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;height:100%}
+.task h5{font-weight:700;margin-bottom:.3rem}
+#screens{display:none;margin-top:1rem}#screens.show{display:block}
+.fold{display:none;margin-top:1rem}.fold.show{display:block}
+.keynums{margin:1rem 0 .8rem;font-size:1.05rem}
+#BibTeX h2.title{position:relative}
+.bibcopy{position:absolute;right:0;top:50%;transform:translateY(-50%);background:var(--blue);color:#fff;border:none;font-weight:600;font-size:.88rem;padding:.4em .95em;height:auto}
+.bibcopy:hover,.bibcopy:focus{background:#1d4ed8;color:#fff}
+pre.bib{background:#f6f6f8;border-radius:6px;font-size:.85rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<section class="hero"><div class="hero-body"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column has-text-centered">
+  <h1 class="title is-1 publication-title">HOI-UP: Adapting <u>H</u>uman-<u>O</u>bject <u>I</u>nteraction Motion to <u>U</u>nseen Object <u>P</u>roperties without Property-Labeled Motion Data</h1>
+  <div class="is-size-5 publication-authors">
+    <span class="author-block"><a href="https://www.linkedin.com/in/shnam99" target="_blank" rel="noopener">Sanghyeok Nam</a><sup>*</sup>,</span>
+    <span class="author-block"><a href="http://www.linkedin.com/in/bjkim980623" target="_blank" rel="noopener">Byoungjun Kim</a><sup>*</sup>,</span>
+    <span class="author-block"><a href="https://sites.google.com/view/tkkim/home" target="_blank" rel="noopener">Tae-Kyun (T-K) Kim</a><sup>†</sup></span>
+  </div>
+  <div class="logos"><img src="static/images/logo_kaist.png" alt="KAIST"><img src="static/images/logo_kcvl.png" alt="KAIST Computer Vision and Learning Lab"></div>
+  <div class="eql"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</div>
+  <div class="venue">ICLR 2027</div>
+  <div class="publication-links">
+    <span class="link-block"><a href="https://openreview.net/forum?id=KdNQfAKUeF" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-alt"></i></span><span>OpenReview</span></a></span>
+    <span class="link-block"><a href="#" class="external-link button is-normal is-rounded is-dark soon" aria-disabled="true"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv (Coming Soon)</span></a></span>
+    <span class="link-block"><a href="#video" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span></a></span>
+    <span class="link-block"><a href="#" class="external-link button is-normal is-rounded is-dark soon" aria-disabled="true"><span class="icon"><i class="fab fa-github"></i></span><span>Code (Coming Soon)</span></a></span>
+  </div>
+</div></div></div></div></section>
+
+<!-- ===== Teaser ===== -->
+<section class="section" style="padding-top:0"><div class="container is-max-desktop">
+  <figure class="fig"><img class="zoomable" src="static/images/fig1.png" alt="Teaser"><figcaption>Given an existing HOI reference (left) and changes in the object's physical properties (top), HOI-UP adapts body motion in the reference to produce property-dependent HOI motions (right).</figcaption></figure>
+</div></section>
+
+<!-- ===== TL;DR ===== -->
+<section class="section" style="padding-top:0"><div class="container is-max-desktop">
+  <div class="tldr">
+    <p><b class="k">TL;DR</b><b>HOI-UP</b> adapts an existing human-object interaction (HOI) motion to new object properties (mass, center of mass, friction, scale) <b>without any property-labeled motion data</b>. A VLM edits interpretable HOI-codes, kinematic optimization realizes the changes as contact-preserving HOI motion, and RL tracking makes it physically executable.</p>
+    <div class="hookrow">
+      <div class="hookvid"><video class="vid" src="static/videos/hook.mp4" poster="static/images/hook.jpg" muted loop playsinline controls preload="none" aria-label="A person carrying a 30 kg suitcase"></video></div>
+      <div class="hooktxt"><p>For example, with a <b>30 kg</b> suitcase instead of a 9.8 kg one, a person squats deeper and keeps the load close to the body.</p>
+      <p style="margin-top:.6rem">HOI-UP produces this change from the original motion alone, with no motion data recorded at 30 kg.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== Abstract ===== -->
+<section class="section hero is-light"><div class="container is-max-desktop"><div class="columns is-centered has-text-centered"><div class="column is-four-fifths">
+  <h2 class="title is-3">Abstract</h2>
+  <div class="content has-text-justified">
+  <p>How humans interact with an object depends on its physical properties, yet widely used Human-Object Interaction (HOI) datasets provide little explicit supervision for property-dependent adaptation. We aim to <b>adapt body motion in an existing contact-rich HOI reference to unseen object properties without property-labeled motion data</b>. Existing property-aware methods such as FORCE and PA-HOI require additional motion data for new property conditions, while motion editing approaches such as CoMo rely on discrete pose-code editing that compromises the precise contacts required for physical HOI execution. Biomechanical objectives, used as the sole adaptation guidance in motion optimization or physics-based imitation, yield similar motion strategies across object-property levels rather than human-like variations.</p>
+  <p>In this paper, we introduce <b>HOI-UP</b>, a framework for adapting body motion in existing contact-rich HOI references to unseen object properties. A vision-language model (VLM) <b>predicts property-dependent changes to compact, literature-informed and empirically validated HOI-codes</b>. Kinematic optimization adapts the reference toward these targets in an anatomically plausible HOI motion space. RL-based tracking then refines the resulting plans in physics simulation for execution under the target properties. We further introduce an <b>evaluation protocol</b> that jointly assesses property response, reference preservation, naturalness, biomechanical demand, and physical executability across object property changes. Our motions adapted to unseen properties <b>follow human-like posture changes and vary monotonically along the property axis</b>, while achieving the <b>highest tracking success rate and the lowest tracking errors</b> under constrained actuator powers.</p>
+  </div>
+</div></div></div></section>
+
+<!-- ===== Video Presentation ===== -->
+<section class="section" id="video"><div class="container is-max-desktop has-text-centered">
+  <h2 class="title is-3">Video Presentation</h2>
+  <video class="talk" controls preload="metadata" playsinline poster="static/images/talk_poster.jpg" aria-label="HOI-UP video presentation">
+    <source src="static/videos/talk.mp4" type="video/mp4">
+    <track kind="subtitles" src="static/videos/talk_en.vtt" srclang="en" label="English" default>
+  </video>
+</div></section>
+
+<!-- ===== Property sweep ===== -->
+<section class="section hero is-light"><div class="container is-max-desktop">
+  <h2 class="title is-3 has-text-centered">Property-Dependent Adaptation</h2>
+  <p class="lead has-text-centered">One reference, four properties. Motions change in a human-like way and vary monotonically along the property axis.</p>
+  <div class="ptabs">
+    <button class="on" data-t="t-mass">Mass</button><button data-t="t-com">Center of mass</button><button data-t="t-fric">Friction</button><button data-t="t-scale">Scale</button>
+  </div>
+  <div class="ppane on" id="t-mass"><div class="car"><div class="slide on"><video class="vid" src="static/videos/cases/mass_1.mp4" poster="static/images/cases/mass_1.jpg" muted loop playsinline controls preload="none" aria-label="Mass case 1"></video></div><div class="slide"><video class="vid" src="static/videos/cases/mass_2.mp4" poster="static/images/cases/mass_2.jpg" muted loop playsinline controls preload="none" aria-label="Mass case 2"></video></div><div class="slide"><video class="vid" src="static/videos/cases/mass_3.mp4" poster="static/images/cases/mass_3.jpg" muted loop playsinline controls preload="none" aria-label="Mass case 3"></video></div><div class="slide"><video class="vid" src="static/videos/cases/mass_4.mp4" poster="static/images/cases/mass_4.jpg" muted loop playsinline controls preload="none" aria-label="Mass case 4"></video></div><div class="slide"><video class="vid" src="static/videos/cases/mass_5.mp4" poster="static/images/cases/mass_5.jpg" muted loop playsinline controls preload="none" aria-label="Mass case 5"></video></div><div class="slide"><video class="vid" src="static/videos/cases/mass_6.mp4" poster="static/images/cases/mass_6.jpg" muted loop playsinline controls preload="none" aria-label="Mass case 6"></video></div><div class="slide"><video class="vid" src="static/videos/cases/mass_7.mp4" poster="static/images/cases/mass_7.jpg" muted loop playsinline controls preload="none" aria-label="Mass case 7"></video></div><div class="cnav"><button class="arr prev" aria-label="Previous">&#8249;</button><div class="dots"><button class="dot on" aria-label="Case 1"></button><button class="dot" aria-label="Case 2"></button><button class="dot" aria-label="Case 3"></button><button class="dot" aria-label="Case 4"></button><button class="dot" aria-label="Case 5"></button><button class="dot" aria-label="Case 6"></button><button class="dot" aria-label="Case 7"></button></div><button class="arr next" aria-label="Next">&#8250;</button></div></div></div>
+  <div class="ppane" id="t-com"><div class="car"><div class="slide on"><video class="vid" src="static/videos/cases/com_1.mp4" poster="static/images/cases/com_1.jpg" muted loop playsinline controls preload="none" aria-label="Center of mass case 1"></video></div><div class="slide"><video class="vid" src="static/videos/cases/com_2.mp4" poster="static/images/cases/com_2.jpg" muted loop playsinline controls preload="none" aria-label="Center of mass case 2"></video></div><div class="slide"><video class="vid" src="static/videos/cases/com_3.mp4" poster="static/images/cases/com_3.jpg" muted loop playsinline controls preload="none" aria-label="Center of mass case 3"></video></div><div class="cnav"><button class="arr prev" aria-label="Previous">&#8249;</button><div class="dots"><button class="dot on" aria-label="Case 1"></button><button class="dot" aria-label="Case 2"></button><button class="dot" aria-label="Case 3"></button></div><button class="arr next" aria-label="Next">&#8250;</button></div></div></div>
+  <div class="ppane" id="t-fric"><div class="car"><div class="slide on"><video class="vid" src="static/videos/cases/fric_1.mp4" poster="static/images/cases/fric_1.jpg" muted loop playsinline controls preload="none" aria-label="Friction case 1"></video></div></div></div>
+  <div class="ppane" id="t-scale"><div class="car"><div class="slide on"><video class="vid" src="static/videos/cases/scale_1.mp4" poster="static/images/cases/scale_1.jpg" muted loop playsinline controls preload="none" aria-label="Scale case 1"></video></div><div class="slide"><video class="vid" src="static/videos/cases/scale_2.mp4" poster="static/images/cases/scale_2.jpg" muted loop playsinline controls preload="none" aria-label="Scale case 2"></video></div><div class="slide"><video class="vid" src="static/videos/cases/scale_3.mp4" poster="static/images/cases/scale_3.jpg" muted loop playsinline controls preload="none" aria-label="Scale case 3"></video></div><div class="slide"><video class="vid" src="static/videos/cases/scale_4.mp4" poster="static/images/cases/scale_4.jpg" muted loop playsinline controls preload="none" aria-label="Scale case 4"></video></div><div class="slide"><video class="vid" src="static/videos/cases/scale_5.mp4" poster="static/images/cases/scale_5.jpg" muted loop playsinline controls preload="none" aria-label="Scale case 5"></video></div><div class="slide"><video class="vid" src="static/videos/cases/scale_6.mp4" poster="static/images/cases/scale_6.jpg" muted loop playsinline controls preload="none" aria-label="Scale case 6"></video></div><div class="cnav"><button class="arr prev" aria-label="Previous">&#8249;</button><div class="dots"><button class="dot on" aria-label="Case 1"></button><button class="dot" aria-label="Case 2"></button><button class="dot" aria-label="Case 3"></button><button class="dot" aria-label="Case 4"></button><button class="dot" aria-label="Case 5"></button><button class="dot" aria-label="Case 6"></button></div><button class="arr next" aria-label="Next">&#8250;</button></div></div></div>
+</div></section>
+
+<!-- ===== Comparison ===== -->
+<section class="section"><div class="container is-max-desktop">
+  <h2 class="title is-3 has-text-centered">Comparison with Baselines</h2>
+  <p class="lead has-text-centered">Controller adaptation keeps the reference strategy, and pose-code editing breaks contacts. HOI-UP changes the strategy and stays executable.</p>
+  <div class="car"><div class="slide on"><video class="vid" src="static/videos/cases/compare_1.mp4" poster="static/images/cases/compare_1.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 1"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_2.mp4" poster="static/images/cases/compare_2.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 2"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_3.mp4" poster="static/images/cases/compare_3.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 3"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_4.mp4" poster="static/images/cases/compare_4.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 4"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_5.mp4" poster="static/images/cases/compare_5.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 5"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_6.mp4" poster="static/images/cases/compare_6.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 6"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_7.mp4" poster="static/images/cases/compare_7.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 7"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_8.mp4" poster="static/images/cases/compare_8.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 8"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_9.mp4" poster="static/images/cases/compare_9.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 9"></video></div><div class="slide"><video class="vid" src="static/videos/cases/compare_10.mp4" poster="static/images/cases/compare_10.jpg" muted loop playsinline controls preload="none" aria-label="Comparison case 10"></video></div><div class="cnav"><button class="arr prev" aria-label="Previous">&#8249;</button><div class="dots"><button class="dot on" aria-label="Case 1"></button><button class="dot" aria-label="Case 2"></button><button class="dot" aria-label="Case 3"></button><button class="dot" aria-label="Case 4"></button><button class="dot" aria-label="Case 5"></button><button class="dot" aria-label="Case 6"></button><button class="dot" aria-label="Case 7"></button><button class="dot" aria-label="Case 8"></button><button class="dot" aria-label="Case 9"></button><button class="dot" aria-label="Case 10"></button></div><button class="arr next" aria-label="Next">&#8250;</button></div></div>
+</div></section>
+
+<!-- ===== More ===== -->
+<section class="section hero is-light"><div class="container is-max-desktop">
+  <h2 class="title is-3 has-text-centered">More Qualitative Results</h2>
+  <video class="vid" src="static/videos/more.mp4" poster="static/images/more.jpg" muted loop playsinline controls preload="none" aria-label="More qualitative results"></video>
+</div></section>
+
+<!-- ===== Generalization ===== -->
+<section class="section"><div class="container is-max-desktop">
+  <h2 class="title is-3 has-text-centered">Generalization to Other HOI Datasets</h2>
+  <p class="lead has-text-centered">The same pipeline adapts hand-held tool motions from IMHD² and HODome. Faded: original · Vivid: adapted motion.</p>
+  <video class="vid" src="static/videos/general.mp4" poster="static/images/general.jpg" muted loop playsinline controls preload="none" aria-label="Generalization"></video>
+</div></section>
+
+<!-- ===== Method ===== -->
+<section class="section hero is-light"><div class="container is-max-desktop">
+  <h2 class="title is-3 has-text-centered">Method</h2>
+  <p class="lead has-text-centered">A VLM can reason about how a property change should alter the motion, but it cannot output physics-respecting motion directly. HOI-UP lets the VLM reason over <b>interpretable HOI-codes</b>, then realizes the predicted changes with <b>kinematic HOI optimization</b> and <b>RL fine-tuning</b>.</p>
+  <div class="hot-wrap">
+    <img class="zoomable" src="static/images/fig2_hi.png" alt="Overview of HOI-UP">
+    <div class="hot" data-p="p1" style="left:24.1%;top:7.5%;width:23.6%;height:48.9%"></div>
+    <div class="hot" data-p="p2" style="left:24.1%;top:58.4%;width:23.6%;height:35.1%"></div>
+    <div class="hot" data-p="p3" style="left:49.2%;top:7.5%;width:48.1%;height:56.7%"></div>
+    <div class="hot" data-p="p4" style="left:49.2%;top:66.9%;width:48.1%;height:26.7%"></div>
+  </div>
+  <p class="note has-text-centered" style="margin-top:.4rem">Click a stage in the figure, or a card below, for details. Click elsewhere on the figure to zoom.</p>
+  <div class="columns steps" style="margin-top:.6rem">
+    <div class="column is-3"><div class="box" data-p="p1"><div class="num">3.1</div><b>HOI-code representation</b><br><span class="note">Interpretable codes for body, object and their relation</span></div></div>
+    <div class="column is-3"><div class="box" data-p="p2"><div class="num">3.2</div><b>VLM-based adaptation</b><br><span class="note">Phase-wise code ranges for the target property</span></div></div>
+    <div class="column is-3"><div class="box" data-p="p3"><div class="num">3.3</div><b>Kinematic HOI optimization</b><br><span class="note">Code targets + contact + load and balance</span></div></div>
+    <div class="column is-3"><div class="box" data-p="p4"><div class="num">3.4</div><b>RL fine-tuning</b><br><span class="note">Physical execution under an HS profile</span></div></div>
+  </div>
+
+  <div class="pop" id="p1"><h4>3.1 HOI-code representation</h4>
+    <p>Property-dependent adaptations differ across the stages of an interaction, so each reference is first segmented into <b>interaction phases</b> (e.g., lifting, carrying, lowering, pushing) from contact states, object motion and human-object relations. Phases are the temporal units of adaptation.</p>
+    <p>Following CoMo, motion is represented with interpretable codes that a language model can edit. PoseScript codes describe only body geometry, so we propose 34 candidate codes for object states and human-object relations (angles, distances, relative positions, orientations, ground-relative heights and temporal rates). From these and PoseScript, we select a compact <b>L + I vocabulary of 17 HOI-codes</b>, informed by biomechanics and ergonomics studies, and use it in all main experiments. Unlike CoMo, which discretizes codes into categorical levels, HOI-UP keeps <b>continuous values</b> to preserve fine-grained reference variations.</p>
+    <table class="mini"><tr><th>Set</th><th>Source</th><th>HOI-codes (17)</th></tr>
+      <tr><td>Literature (L)</td><td>PoseScript</td><td>left/right shoulder, elbow and knee angles (6)</td></tr>
+      <tr><td>Literature (L)</td><td>Ours</td><td>trunk lean, trunk side lean, body twist, object horizontal distance from feet, object off-center angle, object height above floor (6)</td></tr>
+      <tr><td>Interaction (I)</td><td>Ours</td><td>step length, stance width, pelvis height above floor, body travel speed, object vertical speed (5)</td></tr></table>
+  </div>
+
+  <div class="pop" id="p2"><h4>3.2 VLM-based property-dependent HOI adaptation</h4>
+    <p>A motion-editing instruction such as "bend the knees more" says how to change the motion; a property change \(\phi \rightarrow \phi^{tgt}\) does not. A pretrained VLM therefore <b>infers the adaptation strategy</b> as phase-wise HOI-code changes. Each phase \(p\) is summarized by the codes at its beginning, middle and end, and the code-wise extrema:</p>
+    \[ s_p = \mathrm{concat}\big(c^{bgn}_p,\, c^{mid}_p,\, c^{end}_p,\, c^{min}_p,\, c^{max}_p\big) \in \mathbb{R}^{5C} \]
+    <p>Given reference-motion images \(V\), the phase summaries and the default/target properties, the VLM predicts an adapted code range per phase:</p>
+    \[ \{\hat c^{\,min}_p, \hat c^{\,max}_p\}_{p=1}^{P} = \mathrm{VLM}\big(V, \{s_p\}_{p=1}^{P}, \phi, \phi^{tgt}\big) \]
+    <p>The prompt defines the codes but never prescribes their desired changes. The reference code range is then mapped onto the predicted range, which shifts and rescales each phase's trajectory while keeping its fine-grained temporal variation:</p>
+    \[ \hat c[t] = \hat c^{\,min}_p + g_p \odot \big(c[t] - c^{min}_p\big),\quad g_p = \big(\hat c^{\,max}_p - \hat c^{\,min}_p\big) \oslash \big(c^{max}_p - c^{min}_p\big),\quad t \in \mathcal{T}_p \]
+    <ul><li>Predicted changes in speed-related codes stretch or compress the timeline, e.g., slower lifting of heavier objects.</li>
+    <li>Uncertain or low-confidence changes are left at their reference values (46.9% of code items unchanged, 52.4% edited).</li>
+    <li>Re-querying the same inputs three times agrees on the direction of change for 73.5% of items (Fleiss' κ = 0.70) and on magnitude with ICC(1,1) = 0.86.</li></ul>
+  </div>
+
+  <div class="pop" id="p3"><h4>3.3 Kinematic HOI optimization</h4>
+    <p>The human is parameterized with <b>SKEL</b> and kept within its anatomical joint limits. Changes to the human motion and object pose are bounded cubic B-spline corrections \(z\), giving the adapted interaction \(H(z)\). Given the code targets \(\hat c\):</p>
+    \[ z^\star = \arg\min_z \Big[\lambda_{code}E_{code} + \underbrace{\lambda_{grasp}E_{grasp} + \lambda_{foot}E_{foot}}_{E_{contact}} + \underbrace{\lambda_{zmp}E_{zmp} + \lambda_{load}E_{load}}_{E_{bio}} + \lambda_{reg}E_{reg}\Big] \]
+    <ul><li>\(E_{code}\): channel-normalized matching of the VLM code targets over active frames.</li>
+    <li>\(E_{contact}\): keeps the reference grasp (object-local hand anchors) and stance geometry.</li>
+    <li>\(E_{bio}\): ZMP-based balance within the foot support polygon, plus joint-load penalties that act only above reference-derived thresholds, so the result is not pushed toward the lowest-load strategy.</li>
+    <li>\(E_{reg}\): discourages penetration, task deviation and temporal irregularity.</li></ul>
+    <p>Target properties enter through the object model: scale sets the mesh and its SDF used for contact and penetration, while mass, center of mass and friction set the forces and moments in \(E_{bio}\). Each reference-property pair is optimized independently with Adam.</p>
+  </div>
+
+  <div class="pop" id="p4"><h4>3.4 RL fine-tuning</h4>
+    <p>An off-the-shelf tracker, <b>InterMimic</b>, is fine-tuned in Isaac Gym to track the plan \(\hat H\) under \(\phi^{tgt}\), giving a simulated rollout \(\hat H_{sim}\). This mitigates physical artifacts and assesses executability. Only the InterMimic tracking reward is used, since the adaptation already lives in the kinematic plan.</p>
+    <p>To reflect human strength limits, we build a <b>human-strength-informed actuation profile (HS profile)</b> with per-axis torque limits. For axes supported by isometric strength data of healthy adults, the limit is set as below; other axes keep heuristic caps.</p>
+    \[ \bar\tau_{j,a} = \frac{m_H}{2}\sum_{s\in\{F,M\}} \frac{M^s_{j,a}}{m_s},\qquad K_{j,a} = \alpha\,\bar\tau_{j,a},\quad D_{j,a} = \beta\,K_{j,a} \]
+    <p class="note">\(j, a\): joint and local axis; \(m_H\): avatar mass; \(m_s, M^s_{j,a}\): sex-specific mean body mass and the larger opposing mean isometric moment. PD gains are fixed across reference and target conditions; \(\alpha\) is anchored to ankle stiffness.</p>
+  </div>
+</div></section>
+
+<!-- ===== Evaluation protocol ===== -->
+<section class="section"><div class="container is-max-desktop">
+  <h2 class="title is-3 has-text-centered">Evaluation Protocol</h2>
+  <div class="columns is-vcentered">
+    <div class="column is-5"><img src="static/images/pentagon_morph.gif" alt="Five evaluation perspectives"></div>
+    <div class="column is-7"><p class="lead">There is no ground truth for unseen properties, and no single metric captures a good adaptation. We evaluate five perspectives jointly:</p>
+      <ul class="just">
+        <li><b>Physical executability</b>: Success, Completion, HOI error</li>
+        <li><b>Naturalness</b>: Jitter, Foot-floor, Contact F1</li>
+        <li><b>Biomechanical demand</b>: joint torque, C100, OWAS, RNLE LI</li>
+        <li><b>Reference preservation</b>: Composition, Minimality</li>
+        <li><b>Property response</b>: Eff dir / mag, Monotonicity, R²</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<!-- ===== Quantitative ===== -->
+<section class="section hero is-light"><div class="container is-max-desktop" style="width:100%">
+  <h2 class="title is-3 has-text-centered">Quantitative Results</h2>
+  <div class="radar"><img class="zoomable" src="static/images/radar.png" alt="Five-perspective radar chart of Table 1"><p class="note has-text-centered">One or more representative metrics of Table 1 per perspective (listed under each axis). Each metric is min–max normalized across methods (outer ring = best), and the metrics of a perspective are averaged.</p></div>
+  <p class="keynums has-text-centered">HOI-UP: <b>Success 82.75%</b> · <b>Contact F1 0.916</b> · <b>Eff<sub>dir</sub> 56.47%</b> · <b>Eff<sub>mag</sub> 21.82%</b> (all best among compared methods)</p>
+  <ul class="just" style="margin-top:1.2rem">
+    <li><b>Executability</b> – Highest success (82.75%) and completion, with the lowest HOI and foot-floor errors.</li>
+    <li><b>Balance reward in RL</b> – Without kinematic adaptation, a ZMP reward executes well but barely responds.</li>
+    <li><b>HOI-code reward in RL</b> – Without kinematic adaptation, it lowers success (73.83%) and adds little response.</li>
+    <li><b>Response and success</b> – CoMo-HOI and HOI-UP<sub>HOICodeOnly</sub> respond but often fail; HOI-UP does both.</li>
+  </ul>
+  <div class="has-text-centered" style="margin-top:1.2rem"><button class="button is-rounded tgl" data-target="tab1" data-show="Show full results (Table 1)" data-hide="Hide full results"><span class="icon"><i class="fas fa-table"></i></span><span>Show full results (Table 1)</span></button></div>
+  <div class="fold" id="tab1">
+  <p class="lead has-text-centered">End-to-end comparison under various target properties. (a) Controller adaptation and (b) motion adaptation followed by InterMimic fine-tuning. All methods share the same HS profile.</p>
+  <div class="tbl-wrap"><table class="res"><thead><tr class="top"><th></th><th colspan="3">Physical executability</th><th colspan="3">Naturalness</th><th colspan="4">Biomechanical demand</th><th colspan="1">Preserv.</th><th colspan="4">Property response</th></tr><tr class="bot"><th style="text-align:left">Method</th><th>Success↑<br><span class="u">(%)</span></th><th>Completion↑<br><span class="u">(%)</span></th><th>HOI error↓<br><span class="u">(mm)</span></th><th>Jit<sub>HOI</sub>↓<br><span class="u">(m s<sup>−3</sup>)</span></th><th>Foot-floor↓<br><span class="u">(cm)</span></th><th>Contact F1↑</th><th>τ̄<sub>sim</sub>↓<br><span class="u">(N m)</span></th><th>C100↓<br><span class="u">(joints)</span></th><th>OWAS↓</th><th>RNLE LI↓</th><th>Minimality↓</th><th>Eff<sub>dir</sub>↑<br><span class="u">(%)</span></th><th>Eff<sub>mag</sub>↑<br><span class="u">(%)</span></th><th>Mon↑<br><span class="u">(%)</span></th><th>R<sup>2</sup><sub>all</sub>↑<br><span class="u">(%)</span></th></tr></thead><tbody><tr class="grp"><td colspan="16">(a) Controller adaptation</td></tr><tr><td class="m">InterMimic</td><td>77.42</td><td>87.69</td><td>79.0</td><td>709.21</td><td>0.355</td><td><u>0.890</u></td><td>12.78</td><td>2.941</td><td>2.119</td><td>0.903</td><td>0.649</td><td>44.79</td><td>14.49</td><td>37.45</td><td>14.66</td></tr><tr><td class="m">InterMimic + ZMP</td><td>78.00</td><td>87.30</td><td>81.8</td><td><b>698.42</b></td><td>0.289</td><td>0.889</td><td><b>12.44</b></td><td>2.930</td><td><b>2.097</b></td><td>0.883</td><td>0.659</td><td>48.89</td><td>16.54</td><td>38.81</td><td>17.71</td></tr><tr><td class="m">InterMimic + HOI-code</td><td>73.83</td><td>85.56</td><td>85.3</td><td>743.11</td><td>0.415</td><td>0.866</td><td>13.61</td><td>2.958</td><td><u>2.116</u></td><td>0.891</td><td>0.650</td><td>47.92</td><td>15.06</td><td>39.83</td><td>15.86</td></tr><tr class="grp"><td colspan="16">(b) Motion adaptation</td></tr><tr><td class="m">CoMo-HOI</td><td>40.42</td><td>60.75</td><td>95.4</td><td>743.90</td><td>0.337</td><td>0.780</td><td>15.18</td><td>2.942</td><td>2.205</td><td><u>0.816</u></td><td>0.621</td><td>52.80</td><td><u>21.01</u></td><td>40.70</td><td><b>25.66</b></td></tr><tr><td class="m">HOI-UP<sub>HOICodeOnly</sub></td><td>42.83</td><td>65.74</td><td>104.1</td><td>768.00</td><td>0.533</td><td>0.825</td><td>14.99</td><td>3.002</td><td>2.195</td><td>0.848</td><td><b>0.525</b></td><td><u>55.55</u></td><td><u>21.01</u></td><td><b>42.90</b></td><td>21.63</td></tr><tr><td class="m">HOI-UP<sub>NoHOICode</sub></td><td><u>78.50</u></td><td><u>88.00</u></td><td><u>78.0</u></td><td>706.15</td><td><u>0.218</u></td><td><u>0.890</u></td><td>12.77</td><td><b>2.801</b></td><td>2.210</td><td><b>0.798</b></td><td><u>0.560</u></td><td>51.80</td><td>16.24</td><td><u>42.41</u></td><td>12.74</td></tr><tr class="ours"><td class="m">HOI-UP (ours)</td><td><b>82.75</b></td><td><b>91.53</b></td><td><b>76.7</b></td><td><u>702.60</u></td><td><b>0.185</b></td><td><b>0.916</b></td><td><u>12.69</u></td><td><u>2.865</u></td><td>2.170</td><td>0.834</td><td>0.585</td><td><b>56.47</b></td><td><b>21.82</b></td><td>41.10</td><td><u>21.91</u></td></tr></tbody></table></div>
+  <p class="note" style="margin-top:.5rem">Table 1 of the paper. Bold: best, underline: second best.</p>
+  </div>
+</div></section>
+
+<!-- ===== Ablation ===== -->
+<section class="section"><div class="container is-max-desktop">
+  <h2 class="title is-3 has-text-centered">Ablation Study</h2>
+  <ul class="just" style="margin-top:1.2rem">
+    <li><b>Continuous optimization</b> – Unlike discrete editing (CoMo-HOI), it cuts jitter and keeps contacts.</li>
+    <li><b>HOI-code vocabulary</b> – L + I beats L only and PoseScript, with the clearest response and lower jitter.</li>
+    <li><b>HOI-code objective</b> – Dropping it from kinematic optimization keeps motion smooth but weakens response.</li>
+    <li><b>Contact &amp; load objectives</b> – Without them, kinematic optimization breaks contacts and raises joint load.</li>
+    <li><b>One component removed</b> – After RL, HOI-UP<sub>HOICodeOnly</sub> often fails and HOI-UP<sub>NoHOICode</sub> responds weakly.</li>
+  </ul>
+  <div class="has-text-centered" style="margin-top:1.2rem"><button class="button is-rounded tgl" data-target="tab2" data-show="Show ablation table (Table 2)" data-hide="Hide ablation table"><span class="icon"><i class="fas fa-table"></i></span><span>Show ablation table (Table 2)</span></button></div>
+  <div class="fold" id="tab2">
+  <p class="lead has-text-centered">Kinematic ablation, evaluated on the kinematic plans before RL fine-tuning.</p>
+  <div class="tbl-wrap"><table class="res"><thead><tr class="top"><th></th><th colspan="3">Naturalness</th><th colspan="4">Biomechanical demand</th><th colspan="2">Preservation</th><th colspan="4">Property response</th></tr><tr class="bot"><th style="text-align:left">Method</th><th>Jit<sub>HOI</sub>↓<br><span class="u">(m s<sup>−3</sup>)</span></th><th>Foot-floor↓<br><span class="u">(cm)</span></th><th>Contact F1↑</th><th>M̄↓<br><span class="u">(N m)</span></th><th>C100↓<br><span class="u">(joints)</span></th><th>OWAS↓</th><th>RNLE LI↓</th><th>Minimality↓</th><th>Comp<sub>HOI</sub>↓<br><span class="u">(cm)</span></th><th>Eff<sub>dir</sub>↑<br><span class="u">(%)</span></th><th>Eff<sub>mag</sub>↑<br><span class="u">(%)</span></th><th>Mon↑<br><span class="u">(%)</span></th><th>R<sup>2</sup><sub>all</sub>↑<br><span class="u">(%)</span></th></tr></thead><tbody><tr class="grp"><td colspan="14">(a) Unadapted reference</td></tr><tr><td class="m">Reference (raw)</td><td>–</td><td>–</td><td>–</td><td>77.45</td><td>2.803</td><td>2.082</td><td>0.852</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr class="grp"><td colspan="14">(b) CoMo-HOI comparison</td></tr><tr><td class="m">CoMo-HOI</td><td>403.32</td><td>1.756</td><td>0.646</td><td>80.13</td><td>2.789</td><td>2.156</td><td><b>0.748</b></td><td>0.549</td><td>33.408</td><td>51.41</td><td>20.30</td><td>42.14</td><td>11.18</td></tr><tr class="grp"><td colspan="14">(c) HOI-code vocabulary</td></tr><tr><td class="m">L only</td><td>79.81</td><td>1.358</td><td>0.820</td><td>70.22</td><td><u>2.442</u></td><td><b>2.037</b></td><td>0.825</td><td>0.555</td><td>8.698</td><td>50.76</td><td>19.45</td><td>42.68</td><td><u>15.99</u></td></tr><tr><td class="m">PoseScript</td><td>86.18</td><td>1.592</td><td><u>0.831</u></td><td>74.19</td><td>2.675</td><td>2.070</td><td><u>0.761</u></td><td>0.673</td><td>8.698</td><td>52.07</td><td><u>21.84</u></td><td>38.59</td><td>12.89</td></tr><tr class="grp"><td colspan="14">(d) Optimization objectives</td></tr><tr><td class="m">No HOI-code adaptation</td><td><b>61.73</b></td><td><b>0.538</b></td><td><b>0.848</b></td><td><b>67.90</b></td><td><b>2.420</b></td><td>2.045</td><td>0.780</td><td><u>0.441</u></td><td>8.690</td><td>51.24</td><td>17.35</td><td><u>48.70</u></td><td>14.47</td></tr><tr><td class="m">HOI-code Only</td><td>70.80</td><td>2.643</td><td>0.733</td><td>74.36</td><td>2.758</td><td><u>2.041</u></td><td>0.852</td><td><b>0.299</b></td><td><b>5.556</b></td><td><b>57.26</b></td><td>21.49</td><td><b>51.56</b></td><td><b>23.36</b></td></tr><tr class="grp"><td colspan="14">(e) Ours</td></tr><tr class="ours"><td class="m">Ours (L + I)</td><td><u>61.86</u></td><td><u>1.250</u></td><td>0.823</td><td><u>69.46</u></td><td>2.443</td><td>2.056</td><td>0.843</td><td>0.559</td><td><u>8.684</u></td><td><u>56.70</u></td><td><b>22.63</b></td><td>45.12</td><td>15.98</td></tr></tbody></table></div>
+  <p class="note" style="margin-top:.5rem">Table 2 of the paper. Bold: best, underline: second best (Reference excluded where it has no value).</p>
+  </div>
+</div></section>
+
+<!-- ===== User study ===== -->
+<section class="section hero is-light"><div class="container is-max-desktop">
+  <h2 class="title is-3 has-text-centered">User Study</h2>
+  <div class="columns has-text-centered" style="margin-bottom:1rem">
+    <div class="column"><div class="stat">67–83%</div><div class="stat-l">(a) HOI-UP chosen as the clearer response over each baseline</div></div>
+    <div class="column"><div class="stat">73–84%</div><div class="stat-l">(b) HOI-UP chosen as more human-like over each baseline</div></div>
+    <div class="column"><div class="stat">80.7%</div><div class="stat-l">(c) ordering accuracy, highest among all methods</div></div>
+  </div>
+  <div class="columns">
+    <div class="column"><div class="task"><h5>(a) Clearer response</h5>Comparison task (15 questions). Given HOI-UP and a randomly selected baseline (order randomized, methods hidden), which motion shows the property change <b>more clearly</b>?</div></div>
+    <div class="column"><div class="task"><h5>(b) More human-like</h5>Same comparison task, second question: while keeping the original interaction, which motion reacts to the property change in a <b>more human-like, natural</b> way?</div></div>
+    <div class="column"><div class="task"><h5>(c) Ordering accuracy</h5>Ordering task (20 questions). Participants place shuffled clips of one method into slots ordered by property level; we report the fraction of correctly ordered pairs.</div></div>
+  </div>
+  <div class="columns is-vcentered">
+    <div class="column is-7"><img class="zoomable" src="static/images/fig6_ab.png" alt="Comparison task results"></div>
+    <div class="column is-5"><img class="zoomable" src="static/images/fig6_c.png" alt="Ordering task results"></div>
+  </div>
+  <div class="has-text-centered"><button class="button is-rounded" id="scrbtn" onclick="toggleScreens()"><span class="icon"><i class="fas fa-desktop"></i></span><span>Show what participants saw</span></button></div>
+  <div id="screens"><div class="columns">
+    <div class="column"><img class="zoomable" src="static/images/us_compare.jpg" alt="Comparison task screen"><p class="note has-text-centered">Comparison task: reference on the left, two adapted motions (A/B), two questions.</p></div>
+    <div class="column"><img class="zoomable" src="static/images/us_order.jpg" alt="Ordering task screen"><p class="note has-text-centered">Ordering task (object mass): drag shuffled clips into slots from lighter to heavier.</p></div>
+  </div></div>
+</div></section>
+
+<!-- ===== BibTeX ===== -->
+<section class="section" id="BibTeX"><div class="container is-max-desktop content">
+  <h2 class="title is-3 has-text-centered">BibTeX <button class="button bibcopy" onclick="copyBib(this)"><i class="fas fa-copy"></i>&nbsp;Copy</button></h2>
+<pre class="bib" id="bib">@inproceedings{nam2027hoiup,
+  title     = {{HOI}-{UP}: Adapting Human-Object Interaction Motion to Unseen Object Properties without Property-Labeled Motion Data},
+  author    = {Nam, Sanghyeok and Kim, Byoungjun and Kim, Tae-Kyun},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+</div></section>
+
+<footer class="footer"><div class="content has-text-centered note">
+  This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+</div></footer>
+
+<div id="lightbox"><img alt=""></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+  try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}catch(e){}
+  const pops=document.querySelectorAll('.pop');
+  function showPop(id){
+    const el=document.getElementById(id), open=!el.classList.contains('show');
+    pops.forEach(p=>p.classList.toggle('show',open&&p.id===id));
+    document.querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('on',open&&e.dataset.p===id));
+    if(open) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  document.querySelectorAll('[data-p]').forEach(e=>e.addEventListener('click',ev=>{ev.stopPropagation();showPop(e.dataset.p)}));
+  document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.ppane').forEach(p=>{p.classList.toggle('on',p.id===b.dataset.t);p.querySelectorAll('video').forEach(v=>v.pause());const v=p.querySelector('.slide.on video');if(v&&p.id===b.dataset.t){v.currentTime=0;v.play().catch(()=>{})}});}));
+  document.querySelectorAll('.car').forEach(c=>{const sl=[...c.querySelectorAll('.slide')],ds=[...c.querySelectorAll('.dot')];let k=0;
+    const go=j=>{sl[k].querySelector('video').pause();k=(j+sl.length)%sl.length;sl.forEach((x,i)=>x.classList.toggle('on',i===k));ds.forEach((x,i)=>x.classList.toggle('on',i===k));const v=sl[k].querySelector('video');v.currentTime=0;v.play().catch(()=>{});};
+    const pv=c.querySelector('.prev'),nx=c.querySelector('.next');if(pv)pv.addEventListener('click',()=>go(k-1));if(nx)nx.addEventListener('click',()=>go(k+1));ds.forEach((d,i)=>d.addEventListener('click',()=>go(i)));});
+  const talk=document.querySelector('video.talk');
+  if(talk){const tr=()=>talk.textTracks[0];talk.addEventListener('loadedmetadata',()=>{if(tr())tr().mode='showing'});
+    document.addEventListener('keydown',e=>{if(e.key!=='c'&&e.key!=='C')return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+      const r=talk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=tr();if(!k)return;k.mode=k.mode==='showing'?'hidden':'showing';e.preventDefault();});}
+  document.querySelectorAll('.tgl').forEach(b=>b.addEventListener('click',()=>{const f=document.getElementById(b.dataset.target);const on=f.classList.toggle('show');b.querySelector('span:last-child').textContent=on?b.dataset.hide:b.dataset.show;}));
+  document.querySelectorAll('a.soon').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+  const vids=[...document.querySelectorAll('video.vid')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&v.offsetParent){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.35});
+  vids.forEach(v=>io.observe(v));
+  const lb=document.getElementById('lightbox');
+  document.querySelectorAll('.zoomable').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.style.display='flex'}));
+  lb.addEventListener('click',()=>lb.style.display='none');
+  window.toggleScreens=function(){const s=document.getElementById('screens');s.classList.toggle('show');
+    document.querySelector('#scrbtn span:last-child').textContent=s.classList.contains('show')?'Hide participant screens':'Show what participants saw';};
+  window.copyBib=function(b){navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{b.lastChild.textContent='\u00a0Copied';}).catch(()=>{});};
+}
+</script>
+</body>
+</html>

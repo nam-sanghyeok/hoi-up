@@ -1,0 +1,331 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:01.650 line:90%,end position:50% align:center
+Let's take a look.
+
+00:00:01.865 --> 00:00:04.590 line:90%,end position:50% align:center
+Here is a person walking while carrying a suitcase.
+
+00:00:04.805 --> 00:00:06.635 line:90%,end position:50% align:center
+With a thirty-kilogram suitcase,
+
+00:00:06.655 --> 00:00:08.132 line:90%,end position:50% align:center
+the person squats deeper and
+
+00:00:08.132 --> 00:00:10.030 line:90%,end position:50% align:center
+keeps the load close to the body.
+
+00:00:10.245 --> 00:00:13.320 line:90%,end position:50% align:center
+But how can we generate such property-dependent motion?
+
+00:00:14.800 --> 00:00:17.550 line:90%,end position:50% align:center
+To answer this question, we present HOI-UP:
+
+00:00:17.696 --> 00:00:19.778 line:90%,end position:50% align:center
+adapting human-object interaction
+
+00:00:19.778 --> 00:00:22.176 line:90%,end position:50% align:center
+motion to unseen object properties,
+
+00:00:22.196 --> 00:00:24.221 line:90%,end position:50% align:center
+without property-labeled motion data.
+
+00:00:24.850 --> 00:00:27.007 line:90%,end position:50% align:center
+How humans interact with an object depends
+
+00:00:27.007 --> 00:00:29.267 line:90%,end position:50% align:center
+on its physical properties, such as mass,
+
+00:00:29.287 --> 00:00:32.175 line:90%,end position:50% align:center
+center of mass, floor friction, and scale.
+
+00:00:32.792 --> 00:00:35.801 line:90%,end position:50% align:center
+Yet widely used HOI datasets, such as OMOMO,
+
+00:00:35.801 --> 00:00:38.617 line:90%,end position:50% align:center
+are largely agnostic to these properties.
+
+00:00:38.738 --> 00:00:41.438 line:90%,end position:50% align:center
+Property-aware datasets such as FORCE
+
+00:00:41.438 --> 00:00:43.993 line:90%,end position:50% align:center
+and PA-HOI require new captures,
+
+00:00:44.013 --> 00:00:45.887 line:90%,end position:50% align:center
+and cover only a few property types,
+
+00:00:45.887 --> 00:00:48.338 line:90%,end position:50% align:center
+at discrete levels, and at a much smaller scale.
+
+00:00:49.083 --> 00:00:51.415 line:90%,end position:50% align:center
+Motion editing methods such as CoMo use
+
+00:00:51.415 --> 00:00:54.226 line:90%,end position:50% align:center
+pose codes that omit human-object relations,
+
+00:00:54.246 --> 00:00:56.872 line:90%,end position:50% align:center
+and physics-based imitation or biomechanical
+
+00:00:56.872 --> 00:01:00.333 line:90%,end position:50% align:center
+objectives give similar motions across property levels.
+
+00:01:00.454 --> 00:01:03.104 line:90%,end position:50% align:center
+In short, neither the data nor the method exists.
+
+00:01:03.750 --> 00:01:06.442 line:90%,end position:50% align:center
+Since a captured reference is already natural,
+
+00:01:06.442 --> 00:01:08.750 line:90%,end position:50% align:center
+we do not generate motion from scratch.
+
+00:01:08.871 --> 00:01:10.401 line:90%,end position:50% align:center
+Instead, we edit the reference,
+
+00:01:10.421 --> 00:01:12.321 line:90%,end position:50% align:center
+and only infer how it should change
+
+00:01:12.321 --> 00:01:14.221 line:90%,end position:50% align:center
+under the new object properties.
+
+00:01:14.825 --> 00:01:16.725 line:90%,end position:50% align:center
+HOI-UP has three stages:
+
+00:01:16.896 --> 00:01:21.776 line:90%,end position:50% align:center
+a vision-language model predicts HOI-code changes,
+
+00:01:21.796 --> 00:01:24.131 line:90%,end position:50% align:center
+kinematic optimization turns them into motion,
+
+00:01:24.131 --> 00:01:26.371 line:90%,end position:50% align:center
+and RL fine-tuning refines it in simulation.
+
+00:01:27.042 --> 00:01:29.501 line:90%,end position:50% align:center
+A vision-language model has rich commonsense
+
+00:01:29.501 --> 00:01:31.960 line:90%,end position:50% align:center
+about handling heavy or slippery objects,
+
+00:01:31.980 --> 00:01:34.428 line:90%,end position:50% align:center
+but it cannot directly produce fine-grained
+
+00:01:34.428 --> 00:01:36.592 line:90%,end position:50% align:center
+motion that respects physical laws.
+
+00:01:36.738 --> 00:01:39.793 line:90%,end position:50% align:center
+We therefore introduce HOI-codes,
+
+00:01:39.813 --> 00:01:41.582 line:90%,end position:50% align:center
+compact and interpretable continuous
+
+00:01:41.582 --> 00:01:43.843 line:90%,end position:50% align:center
+descriptors of human posture, object state,
+
+00:01:43.863 --> 00:01:45.743 line:90%,end position:50% align:center
+and human-object relations,
+
+00:01:45.743 --> 00:01:48.438 line:90%,end position:50% align:center
+informed by biomechanics and ergonomics.
+
+00:01:49.083 --> 00:01:50.856 line:90%,end position:50% align:center
+For each interaction phase,
+
+00:01:50.856 --> 00:01:53.338 line:90%,end position:50% align:center
+the VLM predicts an adapted code range,
+
+00:01:53.358 --> 00:01:55.913 line:90%,end position:50% align:center
+and we map the reference code trajectory onto it,
+
+00:01:55.933 --> 00:01:59.058 line:90%,end position:50% align:center
+preserving its fine-grained temporal variation.
+
+00:01:59.658 --> 00:02:01.915 line:90%,end position:50% align:center
+Kinematic optimization then realizes
+
+00:02:01.915 --> 00:02:03.983 line:90%,end position:50% align:center
+the predicted codes as motion.
+
+00:02:04.129 --> 00:02:06.081 line:90%,end position:50% align:center
+It jointly matches the code targets,
+
+00:02:06.081 --> 00:02:08.634 line:90%,end position:50% align:center
+preserves the reference grasp and foot contacts,
+
+00:02:08.654 --> 00:02:11.618 line:90%,end position:50% align:center
+keeps the zero-moment point within the support polygon,
+
+00:02:11.618 --> 00:02:13.509 line:90%,end position:50% align:center
+penalizes excessive joint loading,
+
+00:02:13.529 --> 00:02:16.004 line:90%,end position:50% align:center
+and regularizes collisions and jitter.
+
+00:02:16.625 --> 00:02:20.155 line:90%,end position:50% align:center
+As shown here, CoMo introduces unnatural torso twisting,
+
+00:02:20.175 --> 00:02:21.920 line:90%,end position:50% align:center
+and following the codes alone
+
+00:02:21.920 --> 00:02:23.725 line:90%,end position:50% align:center
+breaks hand-object contact.
+
+00:02:23.846 --> 00:02:27.043 line:90%,end position:50% align:center
+In contrast, our optimization brings the object closer
+
+00:02:27.043 --> 00:02:30.121 line:90%,end position:50% align:center
+to the body while retaining coordinated contacts.
+
+00:02:30.750 --> 00:02:33.623 line:90%,end position:50% align:center
+Finally, an off-the-shelf InterMimic controller
+
+00:02:33.623 --> 00:02:36.130 line:90%,end position:50% align:center
+tracks the adapted plan in simulation,
+
+00:02:36.150 --> 00:02:37.750 line:90%,end position:50% align:center
+using its original reward.
+
+00:02:38.383 --> 00:02:40.113 line:90%,end position:50% align:center
+To reflect human strength limits,
+
+00:02:40.133 --> 00:02:42.002 line:90%,end position:50% align:center
+each joint receives a torque limit from
+
+00:02:42.002 --> 00:02:44.063 line:90%,end position:50% align:center
+strength measurements of healthy adults,
+
+00:02:44.083 --> 00:02:47.008 line:90%,end position:50% align:center
+instead of a practically unlimited actuator.
+
+00:02:47.129 --> 00:02:48.879 line:90%,end position:50% align:center
+All methods share this profile.
+
+00:02:49.492 --> 00:02:52.472 line:90%,end position:50% align:center
+There is no ground truth for property-aware adaptation,
+
+00:02:52.492 --> 00:02:54.842 line:90%,end position:50% align:center
+and no single metric can evaluate it.
+
+00:02:54.963 --> 00:02:57.225 line:90%,end position:50% align:center
+We therefore compare adaptations of the same
+
+00:02:57.225 --> 00:02:59.693 line:90%,end position:50% align:center
+reference across levels of a single property,
+
+00:02:59.713 --> 00:03:02.313 line:90%,end position:50% align:center
+and jointly assess five perspectives:
+
+00:03:02.434 --> 00:03:05.484 line:90%,end position:50% align:center
+executability, naturalness, biomechanical demand,
+
+00:03:05.484 --> 00:03:08.359 line:90%,end position:50% align:center
+reference preservation, and property response.
+
+00:03:08.958 --> 00:03:10.510 line:90%,end position:50% align:center
+Across mass, center of mass,
+
+00:03:10.510 --> 00:03:12.063 line:90%,end position:50% align:center
+friction, and scale changes,
+
+00:03:12.083 --> 00:03:14.169 line:90%,end position:50% align:center
+HOI-UP achieves the highest success
+
+00:03:14.169 --> 00:03:16.433 line:90%,end position:50% align:center
+rate and the lowest tracking error.
+
+00:03:16.554 --> 00:03:18.752 line:90%,end position:50% align:center
+It also preserves contacts and foot-floor
+
+00:03:18.752 --> 00:03:20.896 line:90%,end position:50% align:center
+interaction, keeps joint torques low,
+
+00:03:20.916 --> 00:03:22.698 line:90%,end position:50% align:center
+and shows the strongest agreement
+
+00:03:22.698 --> 00:03:24.479 line:90%,end position:50% align:center
+with captured human responses.
+
+00:03:25.117 --> 00:03:27.422 line:90%,end position:50% align:center
+Rather than excelling in a single criterion,
+
+00:03:27.442 --> 00:03:29.596 line:90%,end position:50% align:center
+HOI-UP achieves the most balanced
+
+00:03:29.596 --> 00:03:32.467 line:90%,end position:50% align:center
+performance across all five perspectives.
+
+00:03:33.392 --> 00:03:36.242 line:90%,end position:50% align:center
+As mass increases, the avatar progressively squats
+
+00:03:36.242 --> 00:03:39.092 line:90%,end position:50% align:center
+deeper and keeps the object closer to the body.
+
+00:03:39.188 --> 00:03:41.539 line:90%,end position:50% align:center
+With a shifted center of mass,
+
+00:03:41.539 --> 00:03:45.742 line:90%,end position:50% align:center
+it adjusts arm and object placement for stable carrying.
+
+00:03:45.838 --> 00:03:48.990 line:90%,end position:50% align:center
+Under higher friction, it lowers its
+
+00:03:48.990 --> 00:03:52.492 line:90%,end position:50% align:center
+posture and pushes more horizontally.
+
+00:03:52.588 --> 00:03:54.963 line:90%,end position:50% align:center
+For a resized object,
+
+00:03:54.963 --> 00:03:59.317 line:90%,end position:50% align:center
+the hand placement fits the new geometry.
+
+00:04:03.725 --> 00:04:05.516 line:90%,end position:50% align:center
+In a user study, HOI-UP was
+
+00:04:05.516 --> 00:04:07.440 line:90%,end position:50% align:center
+preferred over every baseline
+
+00:04:07.440 --> 00:04:11.155 line:90%,end position:50% align:center
+in sixty-seven to eighty-four percent of comparisons,
+
+00:04:11.175 --> 00:04:13.767 line:90%,end position:50% align:center
+for both property response and human-likeness,
+
+00:04:13.787 --> 00:04:15.228 line:90%,end position:50% align:center
+and its motions were ordered most
+
+00:04:15.228 --> 00:04:16.800 line:90%,end position:50% align:center
+accurately by property magnitude.
+
+00:04:17.450 --> 00:04:19.563 line:90%,end position:50% align:center
+The same pipeline also extends to
+
+00:04:19.563 --> 00:04:21.805 line:90%,end position:50% align:center
+motions from other HOI datasets,
+
+00:04:21.825 --> 00:04:24.006 line:90%,end position:50% align:center
+including interactions with hand-held
+
+00:04:24.006 --> 00:04:26.600 line:90%,end position:50% align:center
+tools such as swinging a bat or a racket.
+
+00:04:27.300 --> 00:04:29.433 line:90%,end position:50% align:center
+In future work, we plan to explore
+
+00:04:29.433 --> 00:04:31.880 line:90%,end position:50% align:center
+property-dependent grasp strategies,
+
+00:04:31.900 --> 00:04:33.439 line:90%,end position:50% align:center
+interactions with frequent contact
+
+00:04:33.439 --> 00:04:34.842 line:90%,end position:50% align:center
+changes, broader validation,
+
+00:04:34.862 --> 00:04:37.100 line:90%,end position:50% align:center
+and simulation feedback in planning.
+
+00:04:38.050 --> 00:04:40.275 line:90%,end position:50% align:center
+Here are more qualitative results across
+
+00:04:40.275 --> 00:04:42.500 line:90%,end position:50% align:center
+diverse objects and property changes.
+
+00:04:42.596 --> 00:04:47.125 line:90%,end position:50% align:center
+Thank you for watching.
