@@ -192,7 +192,10 @@ figcaption{font-size:18px}
 <!-- ===== Video Presentation ===== -->
 <section class="section" id="video"><div class="container is-max-desktop has-text-centered">
   <h2 class="title is-3">Video Presentation</h2>
-  <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/wPQ8jjG8V1s?rel=0&cc_load_policy=1&cc_lang_pref=en" title="HOI-UP video presentation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   <video class="talk" controls preload="metadata" playsinline poster="static/images/talk_poster.jpg" aria-label="HOI-UP video presentation">
+    <source src="static/videos/talk.mp4" type="video/mp4">
+    <track kind="subtitles" src="static/videos/talk_en.vtt" srclang="en" label="English" default>
+  </video>
 </div></section>
 
 <!-- ===== Property sweep ===== -->
